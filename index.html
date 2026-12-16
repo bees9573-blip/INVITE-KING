@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invite King | Luxury 3D Invitations</title>
+<style>
+:root{--gold:#d7b46a;--bg:#090909;--panel:#171717;--muted:#c9c0ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#292014,#090909 55%);color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:38px 18px 24px;border-bottom:1px solid #6e5529}
+.crown{font-size:38px;color:var(--gold)}h1{margin:8px 0;color:var(--gold);font-size:clamp(34px,8vw,54px);letter-spacing:3px;text-shadow:0 3px 0 #654817,0 8px 18px #000}
+header p{color:var(--muted);letter-spacing:2px;margin:0}
+main{max-width:900px;margin:auto;padding:22px 16px 50px}.intro{text-align:center;color:#e7d7b5;line-height:1.6}
+h2{color:var(--gold);text-align:center;margin-top:30px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#242424,#101010);border:1px solid #82652e;border-radius:15px;padding:20px 12px;text-align:center;box-shadow:0 9px 22px #0008}
+.card b{display:block;color:var(--gold);font-size:18px;margin-bottom:8px}.card span{font-size:30px}
+form,.preview{background:#151515;border:1px solid #765b2d;border-radius:16px;padding:20px;margin-top:16px}
+label{display:block;color:#e8d5ae;margin:13px 0 6px}input,select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #68532e;background:#080808;color:#fff;font-size:16px}
+textarea{min-height:80px;resize:vertical}.btn{display:inline-block;border:0;border-radius:10px;padding:13px 18px;background:linear-gradient(135deg,#f2d58e,#a97927);color:#17110a;font-weight:bold;font-size:16px;margin-top:15px;cursor:pointer}
+.preview h3{color:var(--gold);text-align:center}.preview p{text-align:center;line-height:1.6}.small{font-size:12px;color:#aaa;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<header><div class="crown">♛</div><h1>INVITE KING</h1><p>3D LUXURY DIGITAL INVITATIONS</p></header>
+<main>
+<p class="intro">Make every celebration unforgettable. Choose an occasion, add your event details and create your invitation order.</p>
+<h2>Choose Your Invitation</h2>
+<div class="cards">
+<div class="card"><span>🎂</span><b>Birthday</b>Celebrate in style</div>
+<div class="card"><span>💍</span><b>Wedding</b>Your special day</div>
+<div class="card"><span>🎉</span><b>Party</b>Make it memorable</div>
+<div class="card"><span>✨</span><b>Other Events</b>Every occasion</div>
+</div>
+<h2>Customize Your Invitation</h2>
+<form id="orderForm">
+<label>Occasion</label><select id="occasion"><option>Birthday</option><option>Wedding</option><option>Party</option><option>Other Event</option></select>
+<label>Name / Couple Name</label><input id="name" placeholder="Enter name" required>
+<label>Event Date</label><input id="date" type="date" required>
+<label>Event Time</label><input id="time" type="time">
+<label>Venue</label><input id="venue" placeholder="Enter venue">
+<label>Theme</label><select id="theme"><option>Black & Gold Luxury</option><option>Royal Blue</option><option>Rose Gold</option></select>
+<label>Extra Message (optional)</label><textarea id="message" placeholder="Write a short message"></textarea>
+<button class="btn" type="button" onclick="makePreview()">Create Preview</button>
+<button class="btn" type="button" onclick="copyOrder()">Copy Order Details</button>
+</form>
+<div class="preview" id="preview"><h3>Your Invitation Preview</h3><p>Fill in your details and tap Create Preview.</p></div>
+<p class="small">Invite King • Luxury invitations for your special moments</p>
+</main>
+<script>
+function val(id){return document.getElementById(id).value}
+function details(){return `Invite King Order\\nOccasion: ${val('occasion')}\\nName: ${val('name')}\\nDate: ${val('date')}\\nTime: ${val('time')}\\nVenue: ${val('venue')}\\nTheme: ${val('theme')}\\nMessage: ${val('message')}`}
+function makePreview(){let n=val('name')||'Your Name';document.getElementById('preview').innerHTML=`<h3>${val('occasion')} Invitation</h3><p>You are cordially invited to celebrate<br><strong style="color:#e2bf72;font-size:25px">${n}</strong><br>${val('date')} ${val('time')}<br>${val('venue')}<br><em>${val('message')}</em><br><small>${val('theme')}</small></p>`}
+function copyOrder(){navigator.clipboard.writeText(details()).then(()=>alert('Order details copied!')).catch(()=>alert(details()))}
+</script>
+</body></html>
